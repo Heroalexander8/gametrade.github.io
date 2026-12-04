@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <title>Alerta de precio – Bazaar Gamer</title>
+  <meta name="description" content="Bazaar Gamer: marketplace para comprar, vender y ofertar videojuegos entre jugadores."/>
+  <meta name="theme-color" content="#0f0f1a"/>
+
+  <!-- Iconos de marca -->
+  <link rel="icon" href="../../../static/img/favicon.ico" sizes="any"/>
+  <link rel="icon" type="image/png" sizes="32x32" href="../../../static/img/favicon-32.png"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="../../../static/img/favicon-192.png"/>
+  <link rel="apple-touch-icon" href="../../../static/img/apple-touch-icon.png"/>
+  <link rel="manifest" href="../../../static/site.webmanifest"/>
+
+  <!-- Open Graph (vista previa al compartir en redes) -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="Bazaar Gamer"/>
+  <meta property="og:title" content="Alerta de precio – Bazaar Gamer"/>
+  <meta property="og:description" content="Compra y vende videojuegos entre jugadores reales."/>
+  <meta property="og:image" content="http://localhost/static/img/og-image.png"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta property="og:image:alt" content="Logo de Bazaar Gamer sobre fondo oscuro con mandos y etiquetas de precio"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+
+  <!-- Librerías locales (static/vendor): la app funciona también sin internet -->
+  <link rel="stylesheet" href="../../../static/vendor/fonts/fonts.css"/>
+  <link rel="stylesheet" href="../../../static/vendor/bootstrap/bootstrap.min.css"/>
+  <link rel="stylesheet" href="../../../static/vendor/bootstrap-icons/bootstrap-icons.min.css"/>
+  <!-- Estilos Bazaar Gamer -->
+  <link rel="stylesheet" href="../../../static/css/theme.css"/>
+  <link rel="stylesheet" href="../../../static/css/custom.css"/>
+  <!-- Theme toggle antes del render -->
+  <script src="../../../static/js/theme-toggle.js"></script>
+  
+</head>
+<body><script>window.fetch=function(){return Promise.resolve(new Response(JSON.stringify({count:0,items:[],ok:true}),{headers:{'Content-Type':'application/json'}}))};</script><div id="demo-bar" style="background:#1e1b2e;color:#e9e3ff;font:13px/1.4 system-ui,sans-serif;padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;border-bottom:1px solid #7c3aed"><strong>Demostración estática de GameTrade</strong><span style="opacity:.8">Ver como:</span><a href="../../../index.html">Público</a><a href="../../index.html" style="background:#7c3aed;color:#fff">Comprador</a><a href="../../../vendedor/seller/dashboard.html">Vendedor</a><a href="../../../distribuidor/distribuidor/dashboard.html">Distribuidor</a><a href="../../../admin/admin/users.html">Administrador</a><a href="https://github.com/Heroalexander8/gametrade" target="_blank" rel="noopener">Código en GitHub</a></div><style>#demo-bar a{color:#e9e3ff;text-decoration:none;border:1px solid #7c3aed;border-radius:999px;padding:2px 10px}#demo-bar a:hover{background:#7c3aed}#demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e1b2e;color:#fff;border:1px solid #f97316;border-radius:12px;padding:12px 18px;font:14px system-ui;z-index:99999;box-shadow:0 8px 30px #0008;display:none;max-width:90vw;text-align:center}</style>
+
+<!-- ══════════════════════════════════════════════
+     NAVBAR – Glassmorphism estilo Instagaming
+══════════════════════════════════════════════ -->
+<nav class="navbar navbar-expand-lg navbar-gt sticky-top">
+  <div class="container-xl px-3">
+
+    <!-- Logo SVG -->
+    <a class="navbar-brand d-flex align-items-center me-3 me-lg-4" href="../../index.html" aria-label="Bazaar Gamer – inicio">
+      
+<span class="brand-logo" style="--logo-h: 40px;">
+  <img src="../../../static/img/logo-horizontal-dark.svg"
+       class="brand-logo-img logo-on-dark" alt="Bazaar Gamer" width="220" height="56"/>
+  <img src="../../../static/img/logo-horizontal-light.svg"
+       class="brand-logo-img logo-on-light" alt="Bazaar Gamer" width="220" height="56"/>
+</span>
+    </a>
+
+    <!-- Buscador (desktop) -->
+    <form class="d-none d-lg-flex navbar-search flex-grow-1 mx-3" style="max-width:380px;"
+          action="#" method="GET">
+      <div class="input-group input-group-sm">
+        <input type="text" name="q" class="form-control"
+               placeholder="Buscar juegos, plataformas..."
+               value=""
+               autocomplete="off"/>
+        <button class="btn" type="submit" aria-label="Buscar">
+          <i class="bi bi-search"></i>
+        </button>
+      </div>
+    </form>
+
+    <!-- Toggler móvil -->
+    <button class="navbar-toggler border-0 ms-auto me-1" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Menú">
+      <i class="bi bi-grid-3x3-gap fs-5" style="color:var(--text-primary)"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-lg-auto align-items-lg-center gap-lg-1">
+
+        <!-- Buscador móvil -->
+        <li class="nav-item d-lg-none py-2">
+          <form action="#" method="GET" class="navbar-search d-flex">
+            <div class="input-group input-group-sm">
+              <input type="text" name="q" class="form-control" placeholder="Buscar..." autocomplete="off"/>
+              <button class="btn" type="submit"><i class="bi bi-search"></i></button>
+            </div>
+          </form>
+        </li>
+
+        <!-- Explorar -->
+        <li class="nav-item">
+          <a class="nav-link" href="../../catalog.html">
+            <i class="bi bi-compass d-lg-none me-2"></i>Explorar
+          </a>
+        </li>
+
+        
+
+          <!-- Carrito -->
+          <li class="nav-item">
+            <a class="nav-link position-relative px-2" href="../../cart.html" title="Carrito">
+              <i class="bi bi-bag fs-5"></i>
+              <span class="notif-badge d-none" id="cart-badge">
+                
+              </span>
+            </a>
+          </li>
+
+          <!-- Mensajes -->
+          <li class="nav-item">
+            <a class="nav-link position-relative px-2" href="../../chat.html" title="Mensajes">
+              <i class="bi bi-chat-square-dots fs-5"></i>
+              
+            </a>
+          </li>
+
+          <!-- Notificaciones dropdown -->
+          <li class="nav-item dropdown">
+            <a class="nav-link position-relative px-2" href="#" data-bs-toggle="dropdown"
+               aria-expanded="false" title="Notificaciones">
+              <i class="bi bi-bell fs-5"></i>
+              <span class="notif-badge d-none"
+                    id="notif-badge"></span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end p-0" style="min-width:300px;">
+              <!-- Header -->
+              <div class="d-flex justify-content-between align-items-center px-3 py-2"
+                   style="border-bottom:1px solid var(--border-color);">
+                <span class="fw-bold small" style="color:var(--text-primary);">
+                  <i class="bi bi-bell-fill me-1" style="color:var(--accent-purple);"></i>Notificaciones
+                </span>
+                <button id="notif-read-all" class="btn btn-link btn-sm p-0"
+                        style="color:var(--accent-purple);font-size:.75rem;text-decoration:none;">
+                  Marcar todo leído
+                </button>
+              </div>
+              <!-- Lista -->
+              <ul id="notif-panel-list" class="list-unstyled mb-0 py-1" style="max-height:320px;overflow-y:auto;">
+                <li class="px-3 py-2 text-muted small">Cargando...</li>
+              </ul>
+            </div>
+          </li>
+
+          <!-- Avatar / menú usuario -->
+          <li class="nav-item dropdown ms-lg-1">
+            <a class="nav-link dropdown-toggle d-flex align-items-center gap-2 px-1" href="#"
+               data-bs-toggle="dropdown" aria-expanded="false">
+              <!-- Avatar con ring degradado -->
+              <span class="d-flex align-items-center justify-content-center"
+                    style="background:var(--grad-main);border-radius:50%;padding:2px;width:36px;height:36px;">
+                <img src="../../../static/img/default-avatar.svg"
+                     class="rounded-circle" width="30" height="30" style="object-fit:cover;"
+                     alt="Avatar de newplayer"
+                     onerror="this.onerror=null;this.src='/static/img/default-avatar.svg'"/>
+              </span>
+              <span class="d-none d-xl-inline small fw-700" style="color:var(--text-primary);">
+                newplayer
+              </span>
+            </a>
+            <div class="dropdown-menu dropdown-menu-end">
+              <!-- Info usuario -->
+              <div class="px-3 py-2" style="border-bottom:1px solid var(--border-color);">
+                <p class="mb-0 fw-bold small" style="color:var(--text-primary);">newplayer</p>
+                <p class="mb-0" style="font-size:.75rem;color:var(--text-muted);">buyer@bazaargamer.com</p>
+              </div>
+              <a class="dropdown-item" href="../../auth/profile.html">
+                <i class="bi bi-person-circle me-2"></i>Mi perfil
+              </a>
+              <a class="dropdown-item" href="../../orders.html">
+                <i class="bi bi-bag-check me-2"></i>Mis pedidos
+              </a>
+              <a class="dropdown-item" href="../../favorites.html">
+                <i class="bi bi-heart me-2"></i>Favoritos
+              </a>
+              
+              <div style="height:1px;background:var(--border-color);margin:.4rem 0;"></div>
+              <a class="dropdown-item" href="../../seller/dashboard.html">
+                <i class="bi bi-shop me-2"></i>Panel de vendedor
+              </a>
+              <a class="dropdown-item" href="../../seller/listings/new.html">
+                <i class="bi bi-plus-square me-2"></i>Publicar juego
+              </a>
+              
+              <div style="height:1px;background:var(--border-color);margin:.4rem 0;"></div>
+              <a class="dropdown-item" href="../../../index.html"
+                 style="color:var(--danger)!important;">
+                <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
+              </a>
+            </div>
+          </li>
+
+        
+
+        <!-- Toggle tema -->
+        <li class="nav-item ms-lg-1">
+          <button id="theme-toggle-btn" class="btn btn-sm border-0 position-relative"
+                  title="Cambiar tema" aria-label="Cambiar entre tema claro y oscuro"
+                  style="background:var(--bg-glass);border-radius:50px!important;width:38px;height:38px;padding:0;color:var(--text-muted);">
+            <i id="theme-icon" class="bi bi-sun-fill"></i>
+          </button>
+        </li>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+<!-- /NAVBAR -->
+
+<!-- Flash messages -->
+<div class="flash-container" id="flash-container" aria-live="polite">
+  
+    
+  
+</div>
+
+<!-- ══ CONTENIDO ══ -->
+<main>
+<div class="container py-5" style="max-width:500px;">
+  <h2 class="section-title mb-4">Crear alerta de precio</h2>
+  <div class="card p-4">
+    <p class="text-muted mb-3">
+      Precio actual de <strong>Zelda TotK</strong>:
+      <span style="color:var(--accent-cyan)" class="fw-bold">$49.00</span>
+    </p>
+    <form method="POST">
+      
+      <div class="mb-3">
+        <label class="form-label" for="target_price">Precio objetivo ($)</label>
+        <input class="form-control" id="target_price" min="0.01" name="target_price" step="any" type="number" value="">
+        
+      </div>
+      <input class="btn neon-btn-cyan w-100" id="submit" name="submit" type="submit" value="Crear alerta">
+    </form>
+  </div>
+</div>
+</main>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<footer class="mt-5 py-5" style="background:var(--bg-secondary);border-top:1px solid var(--border-color);">
+  <div class="container-xl">
+    <div class="row g-4">
+      <!-- Marca -->
+      <div class="col-md-4">
+        <div class="mb-2">
+<span class="brand-logo" style="--logo-h: 40px;">
+  <img src="../../../static/img/logo-horizontal-dark.svg"
+       class="brand-logo-img logo-on-dark" alt="Bazaar Gamer" width="220" height="56"/>
+  <img src="../../../static/img/logo-horizontal-light.svg"
+       class="brand-logo-img logo-on-light" alt="Bazaar Gamer" width="220" height="56"/>
+</span></div>
+        <p class="text-muted small mt-2 mb-0" style="max-width:240px;line-height:1.6;">
+          El marketplace definitivo para comprar y vender videojuegos entre jugadores reales.
+        </p>
+      </div>
+      <!-- Navegación -->
+      <div class="col-md-2">
+        <p class="fw-bold small mb-3" style="color:var(--text-soft);letter-spacing:.08em;text-transform:uppercase;">Explorar</p>
+        <a href="../../catalog.html" class="d-block text-muted small text-decoration-none mb-2 hover-purple">Catálogo</a>
+        <a href="../../favorites.html" class="d-block text-muted small text-decoration-none mb-2">Favoritos</a>
+        <a href="../../seller/listings/new.html" class="d-block text-muted small text-decoration-none mb-2">Vender</a>
+      </div>
+      <!-- Cuenta -->
+      <div class="col-md-2">
+        <p class="fw-bold small mb-3" style="color:var(--text-soft);letter-spacing:.08em;text-transform:uppercase;">Cuenta</p>
+        <a href="../../index.html" class="d-block text-muted small text-decoration-none mb-2">Iniciar sesión</a>
+        <a href="../../index.html" class="d-block text-muted small text-decoration-none mb-2">Registrarse</a>
+        <a href="../../seller/dashboard.html" class="d-block text-muted small text-decoration-none mb-2">Dashboard</a>
+      </div>
+      <!-- Derechos -->
+      <div class="col-md-4 d-flex flex-column align-items-md-end justify-content-end">
+        <p class="text-muted small mb-1">© 2026 Bazaar Gamer</p>
+        <p class="text-muted" style="font-size:.72rem;">Proyecto académico. Sin transacciones reales.</p>
+        <!-- Colores de marca decorativos -->
+        <div class="d-flex gap-1 mt-2">
+          <span style="width:14px;height:14px;border-radius:50%;background:var(--accent-purple);"></span>
+          <span style="width:14px;height:14px;border-radius:50%;background:var(--accent-orange);"></span>
+          <span style="width:14px;height:14px;border-radius:50%;background:var(--accent-yellow);"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="../../../static/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+<!-- Chart.js -->
+<script src="../../../static/vendor/chartjs/chart.umd.min.js"></script>
+<!-- Scripts propios -->
+<script src="../../../static/js/cart-counter.js"></script>
+
+  <script src="../../../static/js/notifications.js"></script>
+
+
+
+<script>
+  /* Auto-dismiss flash después de 5 s */
+  document.querySelectorAll('.flash-container .alert').forEach(el => {
+    setTimeout(() => { el.classList.remove('show'); setTimeout(() => el.remove(), 350); }, 5000);
+  });
+</script>
+
+<div id="demo-toast">Modo demostración: esta acción necesita el servidor Flask (descarga el código desde GitHub para probarla completa).</div>
+<script>
+(function(){
+  var t=document.getElementById('demo-toast'), h;
+  function aviso(){ t.style.display='block'; clearTimeout(h); h=setTimeout(function(){t.style.display='none'},3500); }
+  document.addEventListener('submit', function(e){ e.preventDefault(); e.stopImmediatePropagation(); aviso(); }, true);
+})();
+</script>
+</body>
+</html>
